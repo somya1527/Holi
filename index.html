@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>True Colours Garden</title>
+
+<style>
+body{
+    margin:0;
+    background:#111;
+    font-family:Arial, sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    color:white;
+}
+
+h2{
+    font-weight:400;
+    margin-top:20px;
+}
+
+.progress{
+    margin-top:5px;
+    opacity:0.7;
+}
+
+.palette{
+    display:flex;
+    gap:15px;
+    margin:20px;
+    justify-content:center;
+}
+
+.color{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    border:2px solid white;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.color:hover{ transform:scale(1.1); }
+
+.flowers{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:30px;
+    font-size:85px;
+    margin-top:10px;
+}
+
+.flower{
+    cursor:pointer;
+    filter:grayscale(100%) brightness(0.6);
+    transition:0.3s ease;
+}
+
+.correct{
+    filter:none;
+    transform:scale(1.15);
+}
+
+.shake{
+    animation:shake 0.3s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-6px);}
+    50%{transform:translateX(6px);}
+    75%{transform:translateX(-6px);}
+    100%{transform:translateX(0);}
+}
+
+.message{
+    margin-top:40px;
+    font-size:1.8rem;
+    opacity:0;
+    text-align:center;
+    transition:opacity 1.5s ease;
+    font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Give each flower its true colour.</h2>
+<div class="progress" id="progress">0 / 7 matched</div>
+
+<div class="palette">
+    <div class="color" style="background:#d62828" data-color="red"></div>
+    <div class="color" style="background:#ff6ec7" data-color="pink"></div>
+    <div class="color" style="background:#ffffff" data-color="white"></div>
+    <div class="color" style="background:#ffd60a" data-color="yellow"></div>
+</div>
+
+<div class="flowers">
+    <div class="flower" data-type="red">🌹</div>
+    <div class="flower" data-type="pink">🌷</div>
+    <div class="flower" data-type="pink">🌺</div>
+    <div class="flower" data-type="pink">🌸</div>
+    <div class="flower" data-type="white">💮</div>
+    <div class="flower" data-type="white">🌼</div>
+    <div class="flower" data-type="yellow">🌻</div>
+</div>
+
+<div class="message" id="msg">
+HAPPY HOLI DOBI!!<br><br>
+THANK YOU FOR BEING THE COLOUR IN MY LIFE ❤️
+</div>
+
+<script>
+let selected=null;
+const message=document.getElementById("msg");
+const progress=document.getElementById("progress");
+
+document.querySelectorAll(".color").forEach(c=>{
+    c.addEventListener("click",()=>selected=c.dataset.color);
+});
+
+document.querySelectorAll(".flower").forEach(f=>{
+    f.addEventListener("click",function(){
+        if(!selected || this.classList.contains("correct")) return;
+
+        if(this.dataset.type===selected){
+            this.classList.add("correct");
+            updateProgress();
+        } else {
+            this.classList.add("shake");
+            setTimeout(()=>this.classList.remove("shake"),300);
+        }
+    });
+});
+
+function updateProgress(){
+    const total=document.querySelectorAll(".flower").length;
+    const done=document.querySelectorAll(".flower.correct").length;
+    progress.textContent=done + " / " + total + " matched";
+    if(done===total){
+        message.style.opacity=1;
+        document.body.style.background="radial-gradient(circle, #222, #000)";
+    }
+}
+</script>
+
+</body>
+</html>
